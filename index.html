@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elite Lashes & Head Spa — Book Now</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-dark: #0A0A0A; /* from ad */
+      --accent: #8B0000;    /* rich burgundy */
+      --gold: #FFD700;      /* star color & accents */
+      --white: #FFFFFF;
+      --bg-1: #F5F0E8;      /* soft cream */
+      --bg-2: #FBF8F7;      /* slightly lighter */
+      --bg-3: rgba(255,215,0,0.06); /* pale gold tint */
+      --bg-4: #F2EFEC;      /* neutral tone */
+      --bg-5: #FFF6F4;      /* another pale tint */
+
+      --accent-rgb: 139,0,0; /* burgundy rgb */
+
+      --btn-bg: #8B0000;    /* refined mid-tone (burgundy) */
+      --btn-text: #ffffff;
+      --btn-hover-bg: #760000;
+
+      --card-bg: #3B3B3B;   /* 80% mix of brand-dark + white */
+
+      --nav-bg: var(--brand-dark);
+    }
+
+    /* Reset & globals */
+    *{box-sizing: border-box;max-width:100%;}
+    *::before,*::after{box-sizing:inherit}
+    html,body{height:100%;margin:0;overflow-x:hidden;max-width:100%;scroll-behavior:smooth;font-family:'DM Sans',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+
+    /* Header (fixed two rows) */
+    header{position:fixed;top:0;left:0;width:100%;z-index:1000;display:flex;flex-direction:column}
+    .nav-main{width:100%;height:64px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:var(--nav-bg);}
+    .nav-main .logo-wrap{line-height:0}
+    .nav-main img.logo{max-height:44px;mix-blend-mode:screen;background:transparent;border:none;display:block}
+    .nav-links{display:flex;gap:28px;align-items:center;justify-content:center;flex:1;white-space:nowrap;overflow:hidden}
+    .nav-links a{font-weight:400;letter-spacing:0.02em;color:#fff;padding:0 6px;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    nav .cta-btn{background:var(--btn-bg);color:var(--btn-text);border:none;padding:12px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:0.03em;cursor:pointer;transition:all 0.3s ease;box-shadow:0 4px 16px rgba(var(--accent-rgb),0.2)}
+    nav .cta-btn:hover{background:var(--btn-hover-bg);transform:translateY(-2px);box-shadow:0 8px 24px rgba(var(--accent-rgb),0.3)}
+
+    /* Nav marquee */
+    .nav-marquee{width:100%;height:38px;overflow:hidden;display:flex;align-items:center;background:var(--accent);}
+    .nav-marquee .marquee-track{display:flex;white-space:nowrap;width:max-content;animation:marquee 32s linear infinite;min-width:200%}
+    .nav-marquee .marquee-group{display:flex;flex-shrink:0;align-items:center}
+    .nav-marquee span{padding:0 24px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:#fff}
+
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    main{margin-top:102px} /* header total height */
+
+    /* Hero */
+    section#hero{padding-top:102px;padding-bottom:0;min-height:calc(100vh - 38px);display:flex;flex-direction:column;margin-bottom:0;background:var(--bg-1)}
+    .hero-inner{flex:1;display:grid;grid-template-columns:55% 45%;align-items:stretch}
+
+    .hero-left{display:flex;flex-direction:column;justify-content:center;padding:102px 64px 80px 80px}
+    .eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:0.15em;font-size:12px;font-weight:700;margin-bottom:12px}
+    h1.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,72px);line-height:1.05;margin:0 0 18px;color:#0f0f0f}
+    p.lead{font-size:18px;color:#333;max-width:640px;margin:0 0 24px;line-height:1.7}
+    .hero-ctas{display:flex;gap:16px;margin-top:18px}
+    .btn-primary{background:var(--btn-bg);color:var(--btn-text);border:none;padding:12px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:0.03em;cursor:pointer;transition:all 0.3s ease;box-shadow:0 4px 16px rgba(var(--accent-rgb),0.2)}
+    .btn-primary:hover{background:var(--btn-hover-bg);transform:translateY(-2px);box-shadow:0 8px 24px rgba(var(--accent-rgb),0.3)}
+    .btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.08);padding:12px 28px;border-radius:8px;font-weight:600}
+
+    .stat-row{display:flex;gap:32px;margin-top:28px}
+    .stat{display:flex;flex-direction:column}
+    .stat .num{font-size:28px;font-weight:700}
+    .stat .label{font-size:14px;color:#666}
+
+    .hero-right{position:relative;overflow:hidden;padding:24px 0 24px 48px}
+    .hero-right .hero-image{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center}
+
+    /* Marquee section below hero */
+    .marquee-section{width:100%;background:var(--accent);overflow:hidden;height:38px;display:flex;align-items:center;flex-shrink:0}
+    .marquee-section .marquee-track{display:flex;white-space:nowrap;width:max-content;animation:marquee 32s linear infinite;min-width:200%}
+    .marquee-section span{padding:0 24px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:#fff}
+
+    /* Inner content wrapper pattern */
+    .inner{max-width:1280px;margin:0 auto;padding:80px 48px;background:transparent}
+    @media(max-width:768px){.inner{padding:60px 24px}}
+    @media(max-width:480px){.inner{padding:48px 16px}}
+
+    /* Trust Section */
+    #trust{background:var(--bg-2)}
+    #trust .lead{color:rgba(15,15,15,0.8)}
+    .rating-row{display:flex;align-items:center;gap:18px;margin-top:18px}
+    .rating-row .agg{font-size:18px;font-weight:700}
+
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+    .review-card{background:var(--card-bg);color:#fff;padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,0.15);box-shadow:0 8px 32px rgba(0,0,0,0.2),0 0 0 1px rgba(255,255,255,0.05),0 0 20px rgba(var(--accent-rgb),0.15),0 0 40px rgba(var(--accent-rgb),0.08);transition:box-shadow 0.4s ease,transform 0.3s ease}
+    .review-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.25),0 0 0 1px rgba(255,255,255,0.1),0 0 30px rgba(var(--accent-rgb),0.25),0 0 60px rgba(var(--accent-rgb),0.12);transform:translateY(-6px)}
+    .review-stars{color:var(--gold);font-size:16px;margin-bottom:8px}
+    .review-name{font-weight:700;margin-top:12px}
+
+    /* Gallery Collage */
+    #gallery{background:var(--bg-3)}
+    .service-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+    .service-pill{display:inline-block;padding:8px 20px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:13px;font-weight:500;letter-spacing:0.05em;background:transparent;transition:all 0.3s ease}
+    .service-pill:hover{background:var(--accent);color:#fff}
+
+    .collage-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,120px);grid-gap:12px;grid-auto-rows:200px;grid-template-areas:"a a b c" "a a d c" "e f f c" "e g h h";margin-top:48px}
+    .collage-grid img{width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.15);transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),box-shadow 0.4s ease}
+    .collage-grid img:hover{transform:scale(1.03) translateY(-4px);box-shadow:0 30px 80px rgba(0,0,0,0.25)}
+    .area-a{grid-area:a;height:520px}
+    .area-b{grid-area:b;height:320px}
+    .area-c{grid-area:c;height:520px}
+    .area-d{grid-area:d;height:340px}
+    .area-e{grid-area:e;height:420px}
+    .area-f{grid-area:f;height:280px}
+    .area-g{grid-area:g;height:180px}
+    .area-h{grid-area:h;height:220px}
+
+    /* Pain */
+    #pain{background:var(--bg-4)}
+    .pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+    .pain-list ul{list-style:none;padding:0;margin:0}
+    .pain-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+    .pain-item .icon{width:42px;height:42px;border-radius:8px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#000;font-weight:700}
+
+    /* Solution */
+    #solution{background:var(--bg-2)}
+    .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+    .benefit-item{padding:28px;border-radius:16px;border:1px solid rgba(var(--accent-rgb),0.2);background:rgba(var(--accent-rgb),0.04);box-shadow:0 4px 24px rgba(0,0,0,0.06),0 0 0 1px rgba(var(--accent-rgb),0.08),0 0 20px rgba(var(--accent-rgb),0.1),0 0 40px rgba(var(--accent-rgb),0.05);transition:box-shadow 0.4s ease,transform 0.3s ease}
+    .benefit-item:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(0,0,0,0.1),0 0 0 1px rgba(var(--accent-rgb),0.15),0 0 30px rgba(var(--accent-rgb),0.18),0 0 60px rgba(var(--accent-rgb),0.1)}
+
+    /* Different */
+    #different{background:var(--bg-5)}
+    .different-top{display:grid;grid-template-columns:55% 45%;gap:32px;align-items:start}
+    .different-top img{width:100%;border-radius:16px;object-fit:cover;aspect-ratio:4/3;box-shadow:0 20px 60px rgba(0,0,0,0.1)}
+    .diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+
+    /* Mini collage in different */
+    .mini-collage{display:flex;gap:12px;margin-top:60px}
+    .mini-collage img{border-radius:14px;object-fit:cover;box-shadow:0 16px 48px rgba(0,0,0,0.1)}
+
+    /* CTA */
+    #cta{background:var(--bg-1);text-align:center}
+    #cta .cta-inner{padding:120px 48px}
+    #cta h2{font-size:clamp(32px,5vw,44px);margin:0 0 20px}
+    #cta p{max-width:760px;margin:0 auto 24px;color:#333}
+    #cta .reassure{margin-top:16px;color:#666}
+
+    /* Footer */
+    footer{width:100%;background:var(--brand-dark);padding:28px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,0.9)}
+    footer img{max-height:48px;mix-blend-mode:screen;background:transparent}
+    footer .info{font-size:14px;color:rgba(255,255,255,0.75)}
+    footer .credit{font-size:11px;color:rgba(255,255,255,0.4)}
+
+    /* Animations */
+    .animate{opacity:0;transform:translateY(40px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+    .animate.visible{opacity:1;transform:translateY(0)}
+
+    /* Responsive rules */
+    @media(max-width:1024px){.reviews-grid{grid-template-columns:repeat(2,1fr)}.collage-grid{grid-template-columns:repeat(3,1fr)}.benefits-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){
+      .nav-main{padding:0 12px}
+      .nav-links{gap:8px}
+      .nav-links a{font-size:11px;padding:0 6px;letter-spacing:0;white-space:nowrap}
+      nav .cta-btn{font-size:11px;padding:7px 12px}
+      .hero-inner{grid-template-columns:1fr;grid-auto-rows:auto}
+      .hero-right{padding:0}
+      .hero-right .hero-image{position:relative;top:0;left:0;width:100%;height:55vw;border-radius:0}
+      .hero-left{padding:80px 24px 40px 24px}
+      .stat-row{flex-direction:row;flex-wrap:wrap}
+      .reviews-grid{grid-template-columns:1fr}
+      .collage-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:220px}
+      .pain-grid{grid-template-columns:1fr}
+      .benefits-grid{grid-template-columns:1fr}
+      .different-top{grid-template-columns:1fr}
+      .mini-collage{flex-direction:column}
+      .marquee-track, .nav-marquee .marquee-track{animation-duration:20s}
+      .nav-marquee span,.marquee-section span{font-size:10px;padding:0 16px;letter-spacing:0.12em}
+    }
+    @media(max-width:480px){.nav-links a{font-size:10px;padding:0 4px}.nav-main img.logo{max-height:32px}nav .cta-btn{font-size:10px;padding:6px 10px}}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-main">
+    <div class="logo-wrap"><img src="assets/logo.png" alt="Elite Lashes logo" class="logo"></div>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#trust">Reviews</a>
+      <a href="#pain">Our Promise</a>
+      <a href="#solution">Services</a>
+      <a href="#different">Why Us</a>
+      <a href="#cta">Book Now</a>
+    </nav>
+    <button class="cta-btn">Get Started</button>
+  </div>
+  <div class="nav-marquee">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Lash Extensions ✦</span>
+        <span>Ombre Brows ✦</span>
+        <span>Eyeliner Tattoo ✦</span>
+        <span>Lip Blushing ✦</span>
+        <span>Stone Oak ✦</span>
+        <span>210-294-9391 ✦</span>
+        <span>Certified Artists ✦</span>
+        <span>Classic • Hybrid • Volume ✦</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>Lash Extensions ✦</span>
+        <span>Ombre Brows ✦</span>
+        <span>Eyeliner Tattoo ✦</span>
+        <span>Lip Blushing ✦</span>
+        <span>Stone Oak ✦</span>
+        <span>210-294-9391 ✦</span>
+        <span>Certified Artists ✦</span>
+        <span>Classic • Hybrid • Volume ✦</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-left animate">
+        <div class="eyebrow">Premium Lashes & PMU</div>
+        <h1 class="hero-title">Natural. Long-Lasting. Effortlessly You.</h1>
+        <p class="lead">At Elite Lashes & Head Spa we deliver precision lash extensions and premium PMU services—classic to dramatic—so you leave looking confidently polished every day. Our artist-led process and industry-leading sanitation mean beautiful results you can trust.</p>
+        <div class="hero-ctas">
+          <button class="btn-primary">Get Started</button>
+          <button class="btn-outline">View Pricing</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="num">$99.99</div>
+            <div class="label">Classic Full Set</div>
+          </div>
+          <div class="stat">
+            <div class="num">210+</div>
+            <div class="label">5-Star Reviews</div>
+          </div>
+          <div class="stat">
+            <div class="num">2</div>
+            <div class="label">San Antonio Locations</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="assets/hero.jpg" alt="Hero — Elite Lashes result" class="hero-image">
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO MARQUEE BANNER (separate) -->
+  <section class="marquee-section" aria-hidden="false">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Lash Extensions ✦</span>
+        <span>Ombre Brows ✦</span>
+        <span>Eyeliner Tattoo ✦</span>
+        <span>Lip Blushing ✦</span>
+        <span>Stone Oak • Alamo Ranch ✦</span>
+        <span>210-294-9391 ✦</span>
+        <span>Certified • Comfortable • Confident ✦</span>
+        <span>Book Now ✦</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>Lash Extensions ✦</span>
+        <span>Ombre Brows ✦</span>
+        <span>Eyeliner Tattoo ✦</span>
+        <span>Lip Blushing ✦</span>
+        <span>Stone Oak • Alamo Ranch ✦</span>
+        <span>210-294-9391 ✦</span>
+        <span>Certified • Comfortable • Confident ✦</span>
+        <span>Book Now ✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section id="trust">
+    <div class="inner">
+      <div class="eyebrow animate">Client Reviews</div>
+      <h2 class="animate" style="font-size:44px;margin-top:8px">Real Clients. Real Transformations.</h2>
+      <p class="lead animate">Trusted across San Antonio for predictable, beautiful results that last. Our clients consistently praise our precision, friendly service, and the confidence they leave with.</p>
+      <div class="rating-row animate">
+        <div class="agg">4.9 <span style="color:var(--gold)">★★★★★</span> · 320+ Reviews</div>
+        <div class="agg">Years: 7+</div>
+        <div class="agg">Satisfaction: 98%</div>
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">I booked a Classic Full Set for my wedding and the results were stunning—natural, lasting, and comfortable. The artist listened and delivered exactly what I wanted. Highly recommend Elite Lashes for anyone wanting a flawless, worry-free look.</div>
+          <div class="review-name">— Sarah M.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">My Ombre Brow session changed my morning routine. The shading is soft and perfectly shaped for my face—no more daily brow struggles. The studio was calm and professional.</div>
+          <div class="review-name">— Jessica T.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">I had lip blushing done and the pigment is natural and even. The technician explained aftercare and followed up the next day. Top-tier care without the salon attitude.</div>
+          <div class="review-name">— Amanda R.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">From consultation to finish, the team was thorough. My lash lift looked amazing and lasted weeks. I appreciate their attention to hygiene and detail.</div>
+          <div class="review-name">— Emily K.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">I tried several places before finding Elite. Their artists are true professionals and the results are better than photos—exactly what I asked for and more.</div>
+          <div class="review-name">— Lauren B.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">Eyeliner tattoo was seamless and natural-looking. Minimal downtime, and the procedure felt safe and precise. I get compliments every week.</div>
+          <div class="review-name">— Megan S.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">The pricing is transparent and fair—$99.99 for a Classic set is incredible value for the quality. The atmosphere put me at ease immediately.</div>
+          <div class="review-name">— Olivia H.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">I brought my sister here for her first lash extensions; the tech was patient and skilled. Her lashes look stunning and natural—she's hooked now.</div>
+          <div class="review-name">— Rachel P.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">Very professional studio, clean environment, and technicians who truly understand facial balance. My brows are perfectly shaped and last well.</div>
+          <div class="review-name">— Katie L.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">Quick booking and great customer service. I appreciated the follow-up and gentle aftercare instructions after my PMU session. Results: natural and long-lasting.</div>
+          <div class="review-name">— Vanessa M.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">My hybrid lash set looks perfectly full but not fake. The lash artist customized the look and explained every step. I'll be back for refills.</div>
+          <div class="review-name">— Brooke N.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">I had a corrective PMU touch-up here. They handled my concerns with empathy and expertise, and the final result is exactly what I hoped for.</div>
+          <div class="review-name">— Hannah C.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">From the moment I walked in, the team made me feel relaxed. My lash extensions are comfortable and still look great weeks later. Truly skilled artists.</div>
+          <div class="review-name">— Paige D.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">I travel across town just for their brow lamination. The shape and longevity are unmatched—everyone compliments how polished I look.</div>
+          <div class="review-name">— Nicole A.</div>
+        </div>
+
+        <div class="review-card animate">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-body">Fantastic salon experience—clean, comforting, and skilled. My aftercare call showed they truly care about results and client satisfaction.</div>
+          <div class="review-name">— Clara S.</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALLERY / PHOTO COLLAGE -->
+  <section id="gallery">
+    <div class="inner">
+      <div class="eyebrow animate">Our Work</div>
+      <h2 class="animate" style="text-align:center;margin-top:8px;font-size:44px">Transformations That Speak for Themselves</h2>
+      <p class="lead animate" style="text-align:center;margin:12px auto 0">A curated selection of lash and PMU transformations showcasing natural enhancement, precision shading, and salon-finished results. See the care in every detail.</p>
+
+      <div class="service-pills animate">
+        <div class="service-pill">Lash Extensions</div>
+        <div class="service-pill">Ombre Brows</div>
+        <div class="service-pill">Eyeliner Tattoo</div>
+        <div class="service-pill">Lip Blushing</div>
+        <div class="service-pill">Facials</div>
+      </div>
+
+      <div class="collage-grid animate" aria-hidden="false">
+        <div class="area-a"><img src="assets/469113922_18304322743200435_7274546443295503228_n.jpg" alt="Gallery a"></div>
+        <div class="area-b"><img src="assets/469348913_18304322719200435_757957364627895881_n.jpg" alt="Gallery b"></div>
+        <div class="area-c"><img src="assets/474650746_18310151422200435_1794726007047088435_n.jpg" alt="Gallery c"></div>
+        <div class="area-d"><img src="assets/565694622_1352340273569503_290556323735917953_n.jpg" alt="Gallery d"></div>
+        <div class="area-e"><img src="assets/574198684_18343184779200435_2956889189059124789_n.jpg" alt="Gallery e"></div>
+        <div class="area-f"><img src="assets/581857659_18344448481200435_4930027913475870047_n.jpg" alt="Gallery f"></div>
+        <div class="area-g"><img src="assets/587786289_18349729318200435_8633810470122668770_n.jpg" alt="Gallery g"></div>
+        <div class="area-h"><img src="assets/589172557_18349214275200435_4810344072476968292_n.jpg" alt="Gallery h"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section id="pain">
+    <div class="inner">
+      <div class="pain-grid animate">
+        <div class="pain-list">
+          <div class="eyebrow">We Understand</div>
+          <h3 style="font-size:36px;margin-top:8px">Tired of guessing your look every morning?</h3>
+          <p class="lead">You're not alone. Many clients come to us exhausted by inconsistent salons, rushed technicians, and results that fade too quickly. We focus on craft, hygiene, and designs that suit your life.</p>
+
+          <ul style="margin-top:16px">
+            <li class="pain-item"><div class="icon">✦</div><div><strong>Inconsistent Results</strong><div>Too many salons promise consistency but deliver patchy fills and uneven brows.</div></div></li>
+            <li class="pain-item"><div class="icon">✦</div><div><strong>Poor Shape Match</strong><div>Your features deserve tailored design—not a one-size-fits-all style.</div></div></li>
+            <li class="pain-item"><div class="icon">✦</div><div><strong>Short-Lived Pigment</strong><div>PMU that fades unevenly causes more worry than confidence.</div></div></li>
+            <li class="pain-item"><div class="icon">✦</div><div><strong>Overdone, Fake Lashes</strong><div>We craft believable volume that feels like you—lifted, not theatrical.</div></div></li>
+            <li class="pain-item"><div class="icon">✦</div><div><strong>Time-Consuming Routines</strong><div>Long morning routines steal moments—our services restore that time.</div></div></li>
+          </ul>
+
+          <p style="margin-top:16px">We name these struggles because we've seen them—and solved them. Your comfort, safety, and a tailored result are the starting point of every service.</p>
+        </div>
+        <div class="pain-image"><img src="assets/565694622_1352340273569503_290556323735917953_n.jpg" alt="Pain image" style="border-radius:12px;object-fit:cover;width:100%;height:420px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution">
+    <div class="inner">
+      <div class="eyebrow animate">The Solution</div>
+      <h2 class="animate" style="font-size:44px;margin-top:8px">Finally, a solution that works.</h2>
+      <p class="lead animate">Our artist-led process blends technical precision with personalized design. Expect long-lasting lash extensions, natural-looking PMU, and a team that treats every client like a long-term guest—not a quick stop.</p>
+
+      <div class="benefits-grid">
+        <div class="benefit-item animate">
+          <h4>Artist-Led Design</h4>
+          <p>Every service begins with a face-mapping consultation so the result is uniquely yours—balanced, flattering, and intentionally shaped.</p>
+        </div>
+        <div class="benefit-item animate">
+          <h4>Premium Materials</h4>
+          <p>We choose industry-leading lashes, pigments, and sterile techniques to ensure safety, comfort, and longevity.</p>
+        </div>
+        <div class="benefit-item animate">
+          <h4>Clear Pricing</h4>
+          <p>Transparent packages—like our Classic Full Set at $99.99—remove hesitation so you can book with confidence.</p>
+        </div>
+        <div class="benefit-item animate">
+          <h4>Personalized Aftercare</h4>
+          <p>We provide straightforward aftercare and follow-ups so your results keep looking their best.</p>
+        </div>
+        <div class="benefit-item animate">
+          <h4>Two Convenient Locations</h4>
+          <p>Stone Oak and Alamo Ranch — flexible scheduling to fit your life.</p>
+        </div>
+        <div class="benefit-item animate">
+          <h4>Fast, Respectful Appointments</h4>
+          <p>Efficient service without cutting corners: premium results that respect your time.</p>
+        </div>
+      </div>
+
+      <!-- mini mosaic inside solution (gallery reuse) -->
+      <div style="margin-top:40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <img src="assets/574198684_18343184779200435_2956889189059124789_n.jpg" alt="sol1" style="height:420px;border-radius:14px;object-fit:cover">
+        <img src="assets/581857659_18344448481200435_4930027913475870047_n.jpg" alt="sol2" style="height:340px;border-radius:14px;object-fit:cover;margin-top:60px">
+        <img src="assets/587786289_18349729318200435_8633810470122668770_n.jpg" alt="sol3" style="height:380px;border-radius:14px;object-fit:cover;margin-top:30px">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHAT MAKES US DIFFERENT -->
+  <section id="different">
+    <div class="inner">
+      <div class="different-top animate">
+        <div>
+          <div class="eyebrow">Why Clients Choose Us</div>
+          <h2 style="font-size:44px;margin-top:8px">Artist-led care that changes how you feel about your beauty routine.</h2>
+          <p style="font-size:19px;color:#333;line-height:1.8;max-width:640px">Elite Lashes & Head Spa combines refined technique with thoughtful service design—so clients leave feeling polished, confident, and cared for. Our differences aren't marketing—they're how we work every day.</p>
+        </div>
+        <div><img src="assets/hero.jpg" alt="Hero preview" /></div>
+      </div>
+
+      <div class="diff-grid animate">
+        <div style="padding:12px">
+          <h4 style="font-size:22px;color:var(--brand-dark)">Artist-Led Every Time</h4>
+          <p style="line-height:1.75">Every service is performed or overseen by a senior artist—no assembly-line appointments—ensuring predictable, beautiful results.</p>
+        </div>
+        <div style="padding:12px">
+          <h4 style="font-size:22px;color:var(--brand-dark)">Transparent Pricing</h4>
+          <p style="line-height:1.75">Clear packages and honest consultation remove pricing doubt so you can book confidently—starting at $99.99 for a Classic Full Set.</p>
+        </div>
+        <div style="padding:12px">
+          <h4 style="font-size:22px;color:var(--brand-dark)">Clean, Comfortable Studio</h4>
+          <p style="line-height:1.75">We prioritize sterilization and client comfort so your appointment feels relaxing and safe.</p>
+        </div>
+      </div>
+
+      <div class="mini-collage animate">
+        <img src="assets/469348913_18304322719200435_757957364627895881_n.jpg" alt="mini1" style="width:38%;height:420px">
+        <img src="assets/474650746_18310151422200435_1794726007047088435_n.jpg" alt="mini2" style="width:28%;height:320px;margin-top:60px">
+        <img src="assets/565694622_1352340273569503_290556323735917953_n.jpg" alt="mini3" style="width:30%;height:380px;margin-top:30px">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-inner">
+      <div class="eyebrow">Ready When You Are</div>
+      <h2 style="font-size:48px;margin-top:12px">Your Best Self Is One Step Away</h2>
+      <p class="lead">Book your consultation or Classic Full Set at $99.99 and see why clients trust Elite Lashes & Head Spa for life-changing, low-maintenance beauty.</p>
+      <div style="margin-top:20px"><button class="btn-primary" style="font-size:18px;padding:16px 36px">Get Started</button></div>
+      <div class="reassure">No commitment required · Free consultation · Same-day availability when open</div>
+      <div style="margin-top:12px;color:#333;font-weight:600">4.9 <span style="color:var(--gold)">★★★★★</span> · 320+ reviews</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <img src="assets/logo.png" alt="Elite Lashes logo">
+  <div class="info">210-294-9391 · Stone Oak · 21803 Encino Commons, SATX 78259</div>
+  <div class="credit">Powered and Designed by OxMedia Studio</div>
+</footer>
+
+<script>
+  // Intersection Observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+  // Prevent marquee causing scroll on initial layout
+  window.addEventListener('load', ()=>{
+    document.querySelectorAll('.marquee-track').forEach(track=>{
+      // ensure min-width
+      if(!track.style.minWidth) track.style.minWidth='200%';
+    });
+  });
+</script>
+
+</body>
+</html>
